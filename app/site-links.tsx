@@ -1,17 +1,15 @@
 export const siteLinks = [
-  {
-    name: 'CV',
-    href: 'https://github.com/sean113x/siksik.dev/blob/main/cv/CV_20261130.pdf',
-  },
+  { name: 'CV', href: '/cv/CV_20261130.pdf' },
   // { name: 'LinkedIn', href: '' },
   { name: 'GitHub', href: 'https://github.com/sean113x' },
   { name: 'Mail', href: 'mailto:sean113x@unist.ac.kr' },
 ];
 
+// Open everything except mailto: in a new tab (the CV PDF is served from /public).
 export function externalProps(href: string) {
-  return href.startsWith('http')
-    ? { target: '_blank', rel: 'noopener noreferrer' }
-    : {};
+  return href.startsWith('mailto:')
+    ? {}
+    : { target: '_blank', rel: 'noopener noreferrer' };
 }
 
 const linkClassName =
