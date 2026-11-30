@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { promises as fs } from 'fs';
@@ -23,6 +23,15 @@ export const metadata: Metadata = {
     template: '%s | siksik',
   },
   description: 'My portfolio, blog, and personal website.',
+};
+
+// Safari tints the tab bar / overscroll area from theme-color and the <html> background.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#171717' },
+  ],
+  colorScheme: 'light dark',
 };
 
 type PostMeta = {
@@ -85,7 +94,10 @@ export default async function RootLayout({
   const posts = await getPublicPostMeta();
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html
+      lang="en"
+      className={`${inter.variable} bg-white dark:bg-neutral-900`}
+    >
       <body
         className={`${inter.className} font-sans antialiased tracking-tight`}
       >
