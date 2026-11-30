@@ -6,6 +6,7 @@ import { promises as fs } from 'fs';
 import type { Dirent } from 'fs';
 import path from 'path';
 import ArticleShell from './article-shell';
+import SiteFooter from './site-footer';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -92,35 +93,10 @@ export default async function RootLayout({
           <main className="max-w-[60ch] mx-auto w-full space-y-6">
             <ArticleShell posts={posts}>{children}</ArticleShell>
           </main>
-          <Footer />
+          <SiteFooter />
           <Analytics />
         </div>
       </body>
     </html>
-  );
-}
-
-function Footer() {
-  const links = [
-    { name: 'github', url: 'https://github.com/sean113x' },
-    { name: 'sean113x@unist.ac.kr', url: 'mailto:sean113x@unist.ac.kr' },
-  ];
-
-  return (
-    <footer className="mt-12 text-center">
-      <div className="flex justify-center space-x-4 tracking-tight">
-        {links.map((link) => (
-          <a
-            key={link.name}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 dark:text-gray-500 hover:text-blue-500 transition-colors duration-200"
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
-    </footer>
   );
 }

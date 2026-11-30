@@ -126,3 +126,12 @@ table {
   white-space: nowrap;
   text-align: left;
 }
+
+/* Home page: tighten the section label → list gap */
+.home p:has(+ ul) {
+  margin-bottom: 0.25rem;
+}
+
+.home p + ul {
+  margin-top: 0;
+}
