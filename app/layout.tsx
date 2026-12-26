@@ -16,13 +16,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://wishfulthink.ing'),
   alternates: {
-    canonical: '/',
+    canonical: './',
   },
   title: {
-    default: 'siksik',
-    template: '%s | siksik',
+    default: 'Seongsik Hwang',
+    template: '%s | Seongsik Hwang',
   },
-  description: 'My portfolio, blog, and personal website.',
+  description:
+    'Seongsik Hwang is a computer science student at UNIST working on graph mining and community search.',
 };
 
 // Safari tints the tab bar / overscroll area from theme-color and the <html> background.
