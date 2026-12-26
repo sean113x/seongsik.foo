@@ -7,6 +7,9 @@ import type { Dirent } from 'fs';
 import path from 'path';
 import ArticleShell from './article-shell';
 import SiteFooter from './site-footer';
+import iconLight from './icons/icon-light.png';
+import iconDark from './icons/icon-dark.png';
+import appleTouch from './icons/apple-touch.png';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,6 +27,13 @@ export const metadata: Metadata = {
   },
   description:
     'Seongsik Hwang is a computer science student at UNIST working on graph mining and community search.',
+  icons: {
+    icon: [
+      { url: iconLight.src, media: '(prefers-color-scheme: light)' },
+      { url: iconDark.src, media: '(prefers-color-scheme: dark)' },
+    ],
+    apple: appleTouch.src,
+  },
 };
 
 // Safari tints the tab bar / overscroll area from theme-color and the <html> background.
