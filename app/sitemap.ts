@@ -2,7 +2,7 @@ import { promises as fs } from 'fs';
 import type { Dirent } from 'fs';
 import path from 'path';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://seongsik.foo';
+const SITE_URL = 'https://seongsik.foo';
 
 async function getNoteSlugs(dir: string) {
   let entries: Dirent[];
@@ -32,17 +32,17 @@ async function getNoteSlugs(dir: string) {
 }
 
 export default async function sitemap() {
-  const notesDirectory = path.join(process.cwd(), 'public');
+  const notesDirectory = path.join(process.cwd(), 'app', 'notes');
   const slugs = await getNoteSlugs(notesDirectory);
 
   const notes = slugs.map((slug) => ({
-    url: `${SITE_URL}/public/${slug}`,
-    lastModified: new Date().toISOString()
+    url: `${SITE_URL}/notes/${slug}`,
+    lastModified: new Date().toISOString(),
   }));
 
-  const routes = ['', '/work'].map((route) => ({
+  const routes = [''].map((route) => ({
     url: `${SITE_URL}${route}`,
-    lastModified: new Date().toISOString()
+    lastModified: new Date().toISOString(),
   }));
 
   return [...routes, ...notes];
