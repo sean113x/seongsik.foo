@@ -2,7 +2,7 @@ import { promises as fs } from 'fs';
 import type { Dirent } from 'fs';
 import path from 'path';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wishfulthink.ing';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://seongsik.foo';
 
 async function getNoteSlugs(dir: string) {
   let entries: Dirent[];

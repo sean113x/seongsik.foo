@@ -14,7 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://wishfulthink.ing'),
+  metadataBase: new URL('https://seongsik.foo'),
   alternates: {
     canonical: './',
   },
