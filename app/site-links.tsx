@@ -1,5 +1,5 @@
 export const siteLinks = [
-  { name: 'CV', href: '/cv/CV_261130.pdf' },
+  { name: 'CV', href: '/cv/CV_261226.pdf' },
   // { name: 'LinkedIn', href: '' },
   { name: 'GitHub', href: 'https://github.com/sean113x' },
   { name: 'Mail', href: 'mailto:sean113x@unist.ac.kr' },
